@@ -240,3 +240,6 @@ def course_completion(driver, COURSE_ID):
     print(len(lessons))
     for l in lessons:
         print(l.text)
+
+
+

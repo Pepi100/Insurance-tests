@@ -45,6 +45,43 @@ def save_answers(USERNAME, PASSWORD, COURSE_ID, Q_TIME = 5):
     with open("questions_answers.json", "w", encoding="utf-8") as json_file:
         json.dump(questions_answers, json_file, ensure_ascii=False, indent=4)
 
+def complete_courses(COURSE, SPEED, USERNAME, PASSWORD):
+    driver = login(USERNAME, PASSWORD)  # Ensure this function returns a valid driver instance
+
+    try:
+        driver.get(f"https://cursuri.agenti-asigurari.ro/course/view.php?id={COURSE_ID}")
+    except Exception as e:
+        print("Course unavailable:", e)
+
+
+    courses = driver.find_elements(By.CSS_SELECTOR, "li.activity.modtype_lesson")
+    print(F"There are {len(courses)} lessons")
+
+    # get next uncompleted course
+    uncompleted_url = ""
+    for course in courses:
+        try:
+            badge = course.find_element(By.CSS_SELECTOR,
+                                        "span.badge-secondary")
+
+            uncompleted_url = course.find_element(By.TAG_NAME, "a").get_attribute("href")
+            print(uncompleted_url)
+            break  # Stop after clicking the first match
+        except:
+            continue  # Skip if no matching span is found
+
+
+
+
+        # take course
+
+
+
+
+    time.sleep(150)
+
+
+
 
 
 
