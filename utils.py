@@ -66,6 +66,7 @@ def save_answers(html_content, SAVE_TEST_ANS = True):
 
 
 def attend_course():
+    print("")
     pass
 
 
@@ -98,7 +99,7 @@ def ace_test(driver, COURSE_ID, Q_TIME):
             attempts = []
 
         if len(attempts) == 0:
-            empty_attempt(driver=driver)
+            empty_attempt(driver=driver, Q_TIME=Q_TIME)
         else:
             # click first attempt
             anaBtn = attempts[0].find_element(By.CSS_SELECTOR, "a" )
@@ -108,7 +109,7 @@ def ace_test(driver, COURSE_ID, Q_TIME):
         time.sleep(5)
 
         test_answers = save_answers(driver.page_source)
-        print("Rspunsuri")
+        print("Raspunsuri")
         print(len(test_answers))
 
         driver.get(test_url)
@@ -179,10 +180,11 @@ def start_attempt(driver):
     except Exception as e:
         pass
 
-def empty_attempt(driver):
+def empty_attempt(driver, Q_TIME):
     start_attempt(driver=driver)
     # finish test 
 
+    time.sleep(Q_TIME)
     finBtn = driver.find_element(By.CSS_SELECTOR, "div.othernav a.endtestlink")
     finBtn.click()
 

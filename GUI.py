@@ -59,10 +59,10 @@ def create_gui(course_function, test_function):
         # TODO check inputs and validity
 
         if COURSES:
-            course_function(COURSE, SPEED, USERNAME, PASSWORD)
+            course_function(USERNAME, PASSWORD, COURSE, SPEED)
 
         if TESTS:
-            test_function(COURSE, SPEED, USERNAME, PASSWORD)
+            test_function(USERNAME, PASSWORD, COURSE, SPEED)
 
     submit_button = tk.Button(root, text="Start", command=on_submit)
     submit_button.grid(row=6, column=0, columnspan=2, pady=10)
